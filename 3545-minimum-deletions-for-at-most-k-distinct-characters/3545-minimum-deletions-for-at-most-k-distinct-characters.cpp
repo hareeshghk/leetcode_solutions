@@ -8,23 +8,19 @@ public:
             counter[ch-'a']++;
         }
 
-        sort(counter.begin(), counter.end());
+        auto pq = priority_queue<int, vector<int>, greater<int>>();
 
-        int start  = 0;
-        for (int start = 0; start < 26; ++start) {
-            if (counter[start] != 0) {
-                break;
+        for (auto num : counter) {
+            if (num != 0) {
+                pq.push(num);
             }
         }
 
-        if (start == 26) return 0;
-
-        int answer = 0;
-        while (26-start > k) {
-            answer += counter[start];
-            start++;
+        auto answer = 0;
+        while (pq.size() > k) {
+            answer += pq.top();
+            pq.pop();
         }
-
         return answer;
     }
 };
